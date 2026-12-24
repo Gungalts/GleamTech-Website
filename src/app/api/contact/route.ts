@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getPayloadClient } from "@/services/payload";
 
 export async function POST(request: Request) {
   const body = await request.json();
@@ -8,8 +9,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Data tidak lengkap." }, { status: 400 });
   }
 
-  // ponytail: logs only, no email provider wired up yet (pre-launch). Add SMTP/provider when ready to receive leads for real.
-  console.log("[contact]", body);
+  const payload = await getPayloadClient();
+  await payload.create({
+    collection: "contact-submissions",
+    data: { name, email, message },
+  });
 
   return NextResponse.json({ ok: true });
 }

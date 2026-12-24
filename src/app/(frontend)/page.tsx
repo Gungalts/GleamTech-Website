@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Database, ChartLineUp, MapPin, Storefront } from "@phosphor-icons/react/dist/ssr";
 import { Container } from "@/components/Container";
 import { ArticleCard } from "@/components/ArticleCard";
@@ -73,11 +74,14 @@ export default async function HomePage() {
           </div>
 
           <div className="relative rounded-[1.75rem] border border-border-color bg-surface p-2 shadow-soft">
-            <div className="aspect-[4/5] w-full overflow-hidden rounded-[1.25rem] lg:aspect-[3/4]">
-              <img
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.25rem] lg:aspect-[3/4]">
+              <Image
                 src="https://images.unsplash.com/photo-1770013413878-2530e2c3d82b?auto=format&fit=crop&w=960&h=1200&q=80"
                 alt="Pemilik usaha memeriksa stok dan pesanan menggunakan ponsel"
-                className="h-full w-full object-cover"
+                fill
+                priority
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
               />
             </div>
             <div className="absolute -bottom-5 -left-5 hidden items-center gap-3 rounded-xl border border-border-color bg-background px-4 py-3 shadow-soft sm:flex">

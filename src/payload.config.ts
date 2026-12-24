@@ -7,6 +7,7 @@ import { buildConfig } from "payload";
 import { Users } from "./payload/collections/Users";
 import { Media } from "./payload/collections/Media";
 import { Articles } from "./payload/collections/Articles";
+import { ContactSubmissions } from "./payload/collections/ContactSubmissions";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -17,7 +18,7 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Users, Media, Articles],
+  collections: [Users, Media, Articles, ContactSubmissions],
   secret: process.env.PAYLOAD_SECRET ?? "",
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),

@@ -5,11 +5,14 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: gleamtech
-      POSTGRES_PASSWORD: gleamtech
-      POSTGRES_DB: gleamtech
+      POSTGRES_USER: ${POSTGRES_USER:-gleamtech}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_DB: ${POSTGRES_DB:-gleamtech}
+    # Bound to localhost only — the app reaches it over the compose network;
+    # this just keeps it off the public internet (Docker bypasses the host
+    # firewall otherwise).
     ports:
-      - "5434:5432"
+      - "127.0.0.1:5434:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
@@ -18,17 +21,20 @@ services:
   # Published on host port 3001 (not 3000) — the VPS already runs another
   # site on 3000. Point the gleamsystem.com Nginx vhost at 127.0.0.1:3001.
   app:
-    build: .
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SERVER_URL: ${NEXT_PUBLIC_SERVER_URL:-https://gleamsystem.com}
     restart: unless-stopped
     depends_on:
       - postgres
     environment:
-      DATABASE_URI: postgres://gleamtech:gleamtech@postgres:5432/gleamtech
+      DATABASE_URI: postgres://${POSTGRES_USER:-gleamtech}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/${POSTGRES_DB:-gleamtech}
       PAYLOAD_SECRET: ${PAYLOAD_SECRET:?PAYLOAD_SECRET is required}
       NEXT_PUBLIC_SERVER_URL: ${NEXT_PUBLIC_SERVER_URL:-https://gleamsystem.com}
       NODE_ENV: production
     ports:
-      - "3001:3000"
+      - "127.0.0.1:3001:3000"
     volumes:
       - media_data:/app/media
     profiles: ["prod"]

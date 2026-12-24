@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Article } from "@/types/payload";
 import { estimateReadingMinutes } from "@/utils/lexical";
 import { formatDateID } from "@/utils/date";
@@ -12,12 +13,13 @@ export function ArticleCard({ article }: { article: Article }) {
       href={`/articles/${article.slug}`}
       className="group flex flex-col overflow-hidden rounded-xl border border-border-color bg-background transition-all duration-300 ease-fluid hover:-translate-y-0.5 hover:shadow-soft active:scale-[0.99]"
     >
-      <div className="aspect-[16/10] w-full overflow-hidden bg-surface">
-        <img
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface">
+        <Image
           src={cover.url}
           alt={cover.alt || article.title}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </div>
       <div className="flex flex-1 flex-col p-6">

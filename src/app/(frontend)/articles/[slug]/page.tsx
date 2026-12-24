@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Container } from "@/components/Container";
@@ -74,11 +75,14 @@ export default async function ArticlePage({
           </div>
         </div>
 
-        <div className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-2xl">
-          <img
+        <div className="relative mx-auto mt-10 aspect-[16/9] max-w-3xl overflow-hidden rounded-2xl">
+          <Image
             src={cover.url}
             alt={cover.alt || article.title}
-            className="aspect-[16/9] w-full object-cover"
+            fill
+            priority
+            sizes="(min-width: 768px) 768px, 100vw"
+            className="object-cover"
           />
         </div>
 
