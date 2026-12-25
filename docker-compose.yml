@@ -15,6 +15,11 @@ services:
       - "127.0.0.1:5434:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gleamtech}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   # Production-style build of the Next.js + Payload app, behind an external
   # Nginx reverse proxy (not included here). Not needed for local `npm run dev`.
@@ -27,7 +32,8 @@ services:
         NEXT_PUBLIC_SERVER_URL: ${NEXT_PUBLIC_SERVER_URL:-https://gleamsystem.com}
     restart: unless-stopped
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     environment:
       DATABASE_URI: postgres://${POSTGRES_USER:-gleamtech}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/${POSTGRES_DB:-gleamtech}
       PAYLOAD_SECRET: ${PAYLOAD_SECRET:?PAYLOAD_SECRET is required}

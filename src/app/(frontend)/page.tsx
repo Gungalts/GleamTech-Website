@@ -79,7 +79,7 @@ export default async function HomePage() {
                 src="https://images.unsplash.com/photo-1770013413878-2530e2c3d82b?auto=format&fit=crop&w=960&h=1200&q=80"
                 alt="Pemilik usaha memeriksa stok dan pesanan menggunakan ponsel"
                 fill
-                priority
+                preload
                 sizes="(min-width: 1024px) 45vw, 100vw"
                 className="object-cover"
               />

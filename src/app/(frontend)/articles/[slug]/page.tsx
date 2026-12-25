@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { Container } from "@/components/Container";
 import { ArticleCard } from "@/components/ArticleCard";
 import { RichText } from "@/components/RichText";
@@ -12,18 +12,23 @@ import { getCoverImage } from "@/utils/media";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: { params: Promise<{ slug: string }> },
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
   if (!article) return {};
+  const cover = getCoverImage(article, { w: 1200, h: 630 });
+  const previousImages = (await parent).openGraph?.images ?? [];
   return {
     title: article.title,
     description: article.excerpt,
-    openGraph: { title: article.title, description: article.excerpt },
+    openGraph: {
+      title: article.title,
+      description: article.excerpt,
+      images: [cover.url, ...previousImages],
+    },
   };
 }
 
@@ -80,7 +85,7 @@ export default async function ArticlePage({
             src={cover.url}
             alt={cover.alt || article.title}
             fill
-            priority
+            preload
             sizes="(min-width: 768px) 768px, 100vw"
             className="object-cover"
           />
